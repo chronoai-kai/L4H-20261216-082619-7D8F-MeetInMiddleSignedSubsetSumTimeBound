@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "bafe90012b287d288bcb10449750d7fa6d7c30929b1f916b192dc1a5e3488e7c",
-      "source": {
-        "revision": "1aa6d10d7a2fe8400b33b0f3305b46389129f766",
-        "path": "README.md",
-        "sha256": "8eb57c6be4fa61ceebb2a2c8b46824197ea5d91fda8d4248e18d1c75105017b3",
-        "authors": [
-          "Ellis Horowitz",
-          "Sartaj Sahni"
-        ],
-        "locator": "Open Problem Garden, node 36311, known half-exponent bound",
-        "prior_credit": "Horowitz and Sahni gave the meet-in-the-middle method. Schroeppel and Shamir reduced space while keeping the exponent. Lipton cites this earlier time bound."
-      },
       "reading": {
         "en": {
           "statement": "For $n$ signed binary integers $a_1,\\ldots,a_n$ and a signed binary target $b$, a deterministic algorithm can decide whether $\\sum_{i\\in I}a_i=b$ for some index set $I$ in worst-case time $O(2^{n/2}\\operatorname{poly}(L))$.",
@@ -36,7 +23,44 @@
           "title": "带符号子集和问题的二分之一指数时间上界",
           "value": "将下标分成两半，分别列出和与补数。判定能否达到目标就转为寻找两张表的公共元素。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The empty subset is allowed. For an empty list the answer is yes exactly at target zero. Equal values at different indices are separate choices.",
+        "correspondence": {
+          "conclusion": "The machine halts within the given number of steps and outputs exactly the truth value of the subset sum predicate. Rounding the exponent down changes time by a factor below two.",
+          "correspondence": "Split into two halves differing in size by at most one. List sums on one side and the target minus sums on the other. Matching entries give precisely a solution. Binary counters and addition take polynomial work per record. Multitape merge sort uses a linear number of passes in the item count, each scanning the lists. Both lists have at most two to the ceiling of half the item count entries.",
+          "definitions": "Write the target first, then the entries. Each field starts with the sign, continues with magnitude bits and ends with a separator. Count all symbols for the polynomial overhead. A finite index set represents exactly the bits that equal one. A tape can be simulated by two stacks, one on each side of the head. Each stack can be stored on its own tape. Each fixed program step has bounded cost in these simulations. Clearing work stacks takes at most linear time in the total number of symbols read or written.",
+          "hypotheses": "A single deterministic machine and two constants are chosen before the inputs. Exponential dependence is measured in the number of entries.",
+          "reviewer": "site-review-EVvCLFRCn1dYLUzSqEv2EW2acPeWk7iB5ktomtUojis",
+          "scope": "Bit complexity reading of the exponential rate. The page leaves the cost of arbitrarily long integers implicit. Total bit length controls the polynomial factor as in Salas, page one. For polynomial bit length in the item count this gives the conventional polynomial overhead in that count.",
+          "source_statement": "For $n$ signed binary integers $a_1,\\ldots,a_n$ and a signed binary target $b$, a deterministic algorithm can decide whether $\\sum_{i\\in I}a_i=b$ for some index set $I$ in worst-case time $O(2^{n/2}\\operatorname{poly}(L))$."
+        },
+        "dependencies": "A fixed finite stack machine in Mathlib, finite subsets, signed binary integers and sums.",
+        "domains": "All finite lists of signed integers with one signed integer target. Both answers must be correct.",
+        "evidence": {
+          "audit_sha256": "7497cd212e10311a5fc8d9a5a63fd0ec9270fec8255ad0115a27a165a5ee3ccc",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7d7b512a4ee72ece31e33d566c4971bc2d5c5b1f5d239a3f214a5ea0cd480624"
+        },
+        "nonvacuity": "The one-entry list containing two has answer yes for target two and no for target one.",
+        "preparer": "site-publication-1aa6d10d7a2fe8400b33b0f3305b46389129f766",
+        "reviewer": "site-review-EVvCLFRCn1dYLUzSqEv2EW2acPeWk7iB5ktomtUojis",
+        "source_sha256": "8eb57c6be4fa61ceebb2a2c8b46824197ea5d91fda8d4248e18d1c75105017b3",
+        "target_digest": "bafe90012b287d288bcb10449750d7fa6d7c30929b1f916b192dc1a5e3488e7c"
+      },
+      "source": {
+        "authors": [
+          "Ellis Horowitz",
+          "Sartaj Sahni"
+        ],
+        "locator": "Open Problem Garden, node 36311, known half-exponent bound",
+        "path": "README.md",
+        "prior_credit": "Horowitz and Sahni gave the meet-in-the-middle method. Schroeppel and Shamir reduced space while keeping the exponent. Lipton cites this earlier time bound.",
+        "revision": "1aa6d10d7a2fe8400b33b0f3305b46389129f766",
+        "sha256": "8eb57c6be4fa61ceebb2a2c8b46824197ea5d91fda8d4248e18d1c75105017b3"
+      },
+      "state": "ready",
+      "target_digest": "bafe90012b287d288bcb10449750d7fa6d7c30929b1f916b192dc1a5e3488e7c"
     }
   }
 }
