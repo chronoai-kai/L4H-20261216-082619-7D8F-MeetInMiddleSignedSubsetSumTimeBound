@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "integers",
+      "id": "input",
+      "lean_fragment": "a : Fin n → ℤ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$ b $",
+      "id": "target",
+      "lean_fragment": "b : ℤ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "0-1",
+      "id": "select",
+      "lean_fragment": "I : Finset (Fin x.n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a_{i}x_{i} = b",
+      "id": "sum",
+      "lean_fragment": "(∑ i ∈ I, x.a i) = x.b",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "worst-case",
+      "id": "worst",
+      "lean_fragment": "∀ x : Input36311",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2^{n/2}",
+      "id": "time",
+      "lean_fragment": "2 ^ (x.n / 2)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-1aa6d10d7a2fe8400b33b0f3305b46389129f766",
+  "reading": {
+    "en": {
+      "contribution": "Both halves produce lists of manageable size, and meeting the target reduces to finding a common entry.",
+      "credit": "Horowitz and Sahni gave the meet-in-the-middle method. Schroeppel and Shamir reduced space while keeping the exponent. Lipton cites this earlier time bound.",
+      "motivation": "Sorting both lists allows a single scan. Testing every pair of entries would lose the saving.",
+      "statement": "For $n$ signed binary integers $a_1,\\ldots,a_n$ and a signed binary target $b$, a deterministic algorithm can decide whether $\\sum_{i\\in I}a_i=b$ for some index set $I$ in worst-case time $O(2^{n/2}\\operatorname{poly}(L))$.",
+      "title": "The half-exponent time bound for signed Subset Sum"
+    },
+    "zh": {
+      "contribution": "将下标分成两半，分别列出和与补数。判定能否达到目标就转为寻找两张表的公共元素。",
+      "credit": "Horowitz 和 Sahni 给出折半搜索方法。Schroeppel 和 Shamir 保持时间指数并降低空间需求。Lipton 引用了这一时间上界。",
+      "motivation": "为两张表排序后，只需一次合并扫描。逐对比较会抵消折半带来的节省。",
+      "statement": "给定 $n$ 个带符号二进制整数和目标整数 $b$，确定性算法能在最坏时间 $O(2^{n/2}\\operatorname{poly}(L))$ 内判定是否有下标集 $I$ 使 $\\sum_{i\\in I}a_i=b$。",
+      "title": "带符号子集和问题的二分之一指数时间上界"
+    }
+  },
+  "repository": "lean4human/L4H-20261216-082619-7D8F-MeetInMiddleSignedSubsetSumTimeBound",
+  "review_scope": {
+    "boundary_cases": "The empty subset is allowed. For an empty list the answer is yes exactly at target zero. Equal values at different indices are separate choices.",
+    "correspondence": {
+      "conclusion": "The machine halts within the given number of steps and outputs exactly the truth value of the subset sum predicate. Rounding the exponent down changes time by a factor below two.",
+      "correspondence": "Split into two halves differing in size by at most one. List sums on one side and the target minus sums on the other. Matching entries give precisely a solution. Binary counters and addition take polynomial work per record. Multitape merge sort uses a linear number of passes in the item count, each scanning the lists. Both lists have at most two to the ceiling of half the item count entries.",
+      "definitions": "Write the target first, then the entries. Each field starts with the sign, continues with magnitude bits and ends with a separator. Count all symbols for the polynomial overhead. A finite index set represents exactly the bits that equal one. A tape can be simulated by two stacks, one on each side of the head. Each stack can be stored on its own tape. Each fixed program step has bounded cost in these simulations. Clearing work stacks takes at most linear time in the total number of symbols read or written.",
+      "hypotheses": "A single deterministic machine and two constants are chosen before the inputs. Exponential dependence is measured in the number of entries.",
+      "reviewer": "site-review-EVvCLFRCn1dYLUzSqEv2EW2acPeWk7iB5ktomtUojis",
+      "scope": "Bit complexity reading of the exponential rate. The page leaves the cost of arbitrarily long integers implicit. Total bit length controls the polynomial factor as in Salas, page one. For polynomial bit length in the item count this gives the conventional polynomial overhead in that count.",
+      "source_statement": "For $n$ signed binary integers $a_1,\\ldots,a_n$ and a signed binary target $b$, a deterministic algorithm can decide whether $\\sum_{i\\in I}a_i=b$ for some index set $I$ in worst-case time $O(2^{n/2}\\operatorname{poly}(L))$."
+    },
+    "dependencies": "A fixed finite stack machine in Mathlib, finite subsets, signed binary integers and sums.",
+    "domains": "All finite lists of signed integers with one signed integer target. Both answers must be correct.",
+    "nonvacuity": "The one-entry list containing two has answer yes for target two and no for target one.",
+    "preparer": "site-publication-1aa6d10d7a2fe8400b33b0f3305b46389129f766",
+    "reviewer": "site-review-EVvCLFRCn1dYLUzSqEv2EW2acPeWk7iB5ktomtUojis",
+    "source_sha256": "8eb57c6be4fa61ceebb2a2c8b46824197ea5d91fda8d4248e18d1c75105017b3",
+    "target_digest": "bafe90012b287d288bcb10449750d7fa6d7c30929b1f916b192dc1a5e3488e7c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ellis Horowitz",
+      "Sartaj Sahni"
+    ],
+    "locator": "Open Problem Garden, node 36311, known half-exponent bound",
+    "path": "README.md",
+    "prior_credit": "Horowitz and Sahni gave the meet-in-the-middle method. Schroeppel and Shamir reduced space while keeping the exponent. Lipton cites this earlier time bound.",
+    "revision": "1aa6d10d7a2fe8400b33b0f3305b46389129f766",
+    "sha256": "8eb57c6be4fa61ceebb2a2c8b46824197ea5d91fda8d4248e18d1c75105017b3"
+  },
+  "source_digest": "8eb57c6be4fa61ceebb2a2c8b46824197ea5d91fda8d4248e18d1c75105017b3",
+  "sources": {
+    "README.md": {
+      "sha256": "8eb57c6be4fa61ceebb2a2c8b46824197ea5d91fda8d4248e18d1c75105017b3"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Computability.TuringMachine.Computable\nimport Mathlib.Data.Nat.Bits\nimport Mathlib.Algebra.BigOperators.Group.Finset.Basic\n\nstructure Input36311 where\n  n : ℕ\n  a : Fin n → ℤ\n  b : ℤ\n\ndef encode36311 (x : Input36311) : List (Option Bool) :=\n  (x.b :: List.ofFn x.a).flatMap fun z =>\n    some (decide (z < 0)) :: (z.natAbs.bits.map some ++ [none])\n\ndef hit36311 (x : Input36311) : Prop :=\n  ∃ I : Finset (Fin x.n), (∑ i ∈ I, x.a i) = x.b\n\ndef wishpool_target_prop : Prop :=\n  ∃ (M : Turing.TM2ComputableAux (Option Bool) Bool) (C d : ℕ),\n    ∀ x : Input36311, ∃ (t : ℕ) (y : Bool),\n      (y = true ↔ hit36311 x) ∧\n      Nonempty (Turing.TM2OutputsInTime M.tm\n        ((encode36311 x).map M.inputAlphabet.invFun)\n        (some [M.outputAlphabet.invFun y]) t) ∧\n      t ≤ C * ((encode36311 x).length + 1) ^ d * 2 ^ (x.n / 2)",
+    "state": "preparing",
+    "target_digest": "bafe90012b287d288bcb10449750d7fa6d7c30929b1f916b192dc1a5e3488e7c"
+  },
+  "target_id": "proposition"
+}

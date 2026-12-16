@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty list is allowed, and entries equal to zero are allowed too.",
+      "clause": "input",
+      "conclusion": "The machine must answer for all such lists, with no bound on the magnitudes.",
+      "definitions": "Each entry is an arbitrary integer, written with a sign bit and magnitude bits.",
+      "dependencies": "Uses the integers and lists of fixed length from the pinned Mathlib.",
+      "hypotheses": "The number of entries is part of the input and carries the exponent.",
+      "nonvacuity": "The list with the single entry two is an input of this form.",
+      "quantifiers": "The bound is required for every finite list of signed integers.",
+      "scope_and_credit": "The page says integers, so negative entries are included as well.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The target zero is allowed and is the usual subset sum version.",
+      "clause": "target",
+      "conclusion": "The answer concerns this target only, not a range of values.",
+      "definitions": "The target is an arbitrary integer in the same signed binary notation.",
+      "dependencies": "Uses the same encoding of integers as for the entries.",
+      "hypotheses": "The target is written first in the word, before the entries.",
+      "nonvacuity": "For the single entry two the targets two and one give both answers.",
+      "quantifiers": "One target value is given with each list of entries.",
+      "scope_and_credit": "The page writes the target as one integer and asks for equality with it.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty subset is a legal choice and has sum zero.",
+      "clause": "select",
+      "conclusion": "Choosing a subset is the same as choosing values zero and one.",
+      "definitions": "A finite set of indices stands for the entries chosen with value one.",
+      "dependencies": "Uses finite subsets of a finite index type from the pinned Mathlib.",
+      "hypotheses": "Each index can be chosen or left out, independently of the others.",
+      "nonvacuity": "Equal entries at two indices remain two separate choices.",
+      "quantifiers": "One subset of the indices is asked to exist.",
+      "scope_and_credit": "The page writes the choice as values zero and one for each index.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty sum is zero, so the target zero is always reachable.",
+      "clause": "sum",
+      "conclusion": "The sum of the chosen entries must equal the target exactly.",
+      "definitions": "The sum is taken in the integers, with the ordinary addition.",
+      "dependencies": "Uses the finite sum of the pinned Mathlib over a finite subset.",
+      "hypotheses": "No bound on the number of chosen indices is imposed.",
+      "nonvacuity": "For entries one and two the target three is reachable and four is not.",
+      "quantifiers": "The sum runs over the chosen indices only.",
+      "scope_and_credit": "The page writes the sum of the products of entries and values.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Inputs with many solutions and inputs without any are both covered.",
+      "clause": "worst",
+      "conclusion": "The time bound applies to each single input separately.",
+      "definitions": "The machine and both constants are fixed before any input is read.",
+      "dependencies": "Uses a universally quantified statement over the type of inputs.",
+      "hypotheses": "No distribution on inputs and no promise on the solutions is assumed.",
+      "nonvacuity": "Both answers occur among the inputs, so the condition has content.",
+      "quantifiers": "The bound must hold for every input, with no exception.",
+      "scope_and_credit": "The page asks for a worst case running time, as its own sentence says.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The number of steps is at most a constant times a power of the length times the exponential factor.",
+      "clause": "time",
+      "conclusion": "The machine and the two constants do not depend on the input.",
+      "definitions": "The time is the number of steps of the machine until it halts.",
+      "dependencies": "Such a constant and such an exponent can exist, so the bound is not empty.",
+      "hypotheses": "The polynomial factor is measured in the length of the whole word.",
+      "nonvacuity": "The exponent is rounded down, which changes the bound by a factor below two.",
+      "quantifiers": "The rate is two to the number of entries divided by two.",
+      "scope_and_credit": "Uses the step counting relation of the machine model of the pinned Mathlib.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7d7b512a4ee72ece31e33d566c4971bc2d5c5b1f5d239a3f214a5ea0cd480624",
+  "repository": "lean4human/L4H-20261216-082619-7D8F-MeetInMiddleSignedSubsetSumTimeBound",
+  "reviewer_operation": "site-review-EVvCLFRCn1dYLUzSqEv2EW2acPeWk7iB5ktomtUojis",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The entry says that the best known worst case algorithm runs in time two to the number of entries divided by two times a polynomial. The target states exactly the existence of such a deterministic machine, with the polynomial measured in the length of the encoded word. The claim of the page that this is the best known bound is a statement about the literature and is recorded in the source fields, not in the target.",
+  "source_digest": "8eb57c6be4fa61ceebb2a2c8b46824197ea5d91fda8d4248e18d1c75105017b3",
+  "target_id": "proposition"
+}
